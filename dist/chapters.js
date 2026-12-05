@@ -102,9 +102,11 @@
       panel.id = "media-" + item.id;
       panel.dataset.mediaType = item.type;
       if (item.type === "youtube") {
-        if (item.title) panel.append(element("h3", "notebook-item-title", item.title));
         const frame = video(item, labels);
-        if (frame) panel.append(frame);
+        if (frame) {
+          if (item.title) frame.querySelector("figcaption").prepend(element("h3", "notebook-item-title", item.title));
+          panel.append(frame);
+        }
       } else if (item.type === "image") {
         const caption = [item.caption, item.credit].filter(Boolean).join(" · ");
         const frame = figure(item.src, item.alt, caption, "chapter-cover", item.id === "photo" ? "eager" : "lazy");
