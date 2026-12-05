@@ -18,6 +18,7 @@ window.fieldnotesChapterLabels = {
 // Blocks appear in order: { type: "text", text }, { type: "image", src, alt,
 // caption }, or { type: "youtube", videoId, title, caption, start? }.
 // start is an optional playback offset in seconds.
+// Set showMedia: false on a chapter to hide its "In pictures & film" section.
 window.fieldnotesChapters = {
   en: {
     "education-research": {
@@ -78,6 +79,7 @@ window.fieldnotesChapters = {
       image: "media/volunteering.jpg",
       alt: "Gloved hands caring for plants in a garden",
       caption: "Working in a garden",
+      showMedia: false, // image is used only as the collection card cover
       essayTitle: "Start with the community",
       essay: [
         "A useful account of service begins with the community’s priorities. Who identified the need, and what kind of help did they ask for?",

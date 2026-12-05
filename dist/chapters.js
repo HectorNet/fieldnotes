@@ -188,7 +188,7 @@
     const title = element("h1", "chapter-title", chapter.title);
     title.tabIndex = -1;
     header.append(title, element("p", "chapter-intro", chapter.intro));
-    header.append(chapterNotebook(chapter, labels, selectedMedia));
+    if (chapter.showMedia !== false) header.append(chapterNotebook(chapter, labels, selectedMedia));
     article.append(header);
 
     const body = element("div", "chapter-body");
