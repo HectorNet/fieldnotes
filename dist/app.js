@@ -3,7 +3,8 @@
 (() => {
   const editions = window.fieldnotesEditions;
   const chapters = window.fieldnotesChapters;
-  const requestedLang = new URLSearchParams(location.search).get("lang") || "en";
+  const query = new URLSearchParams(location.search);
+  const requestedLang = query.get("lang") || "en";
   const available = key => Object.hasOwn(editions, key) && Object.hasOwn(chapters, key);
   const locale = available(requestedLang) ? requestedLang : "en";
   const ui = editions[locale];
@@ -30,28 +31,33 @@
   const esc = value => String(value).replace(/[&<>"']/g, character => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[character]);
   const main = document.getElementById("main");
   const viewer = document.getElementById("viewer");
-  let layout = "grid";
-  let currentMedia = "photo";
+  let layout = query.get("view") === "list" ? "list" : "grid";
+  let currentMedia = query.get("media") === "film" ? "film" : "photo";
   let atHome = false;
   const navItems = [["overview", ui.home], ["collection", ui.collection], ["media", ui.media]];
   const brand = '<span class="brand-icon">' + icon("book") + '</span><span>' + esc(ui.brand) + '</span>';
 
-  const languageRows = window.fieldnotesLanguages.map(language => {
-    if (!available(language.key)) return '<span class="lang-pending" aria-disabled="true"><span lang="' + esc(language.key) + '">' + esc(language.name) + '</span><small>' + esc(ui.pendingLanguage) + '</small></span>';
+  function editionURL(key) {
     const url = new URL(location.href);
-    url.searchParams.set("lang", language.key);
-    return '<a class="lang-option" href="' + esc(url.search) + '" data-edition="' + esc(language.key) + '"' + (language.key === locale ? ' aria-current="true"' : '') + '><span lang="' + esc(language.key) + '">' + esc(language.name) + '</span>' + (language.key === locale ? icon("check") : '') + '</a>';
+    url.searchParams.set("lang", key);
+    if (layout === "list") url.searchParams.set("view", layout);
+    else url.searchParams.delete("view");
+    if (currentMedia === "film") url.searchParams.set("media", currentMedia);
+    else url.searchParams.delete("media");
+    return url.href;
+  }
+  const languageRows = window.fieldnotesLanguages.filter(language => available(language.key)).map(language => {
+    const key = esc(language.key);
+    return '<a class="lang-option" href="' + esc(editionURL(language.key)) + '" hreflang="' + key + '" data-edition="' + key + '"' + (language.key === locale ? ' aria-current="true"' : '') + '><span lang="' + key + '">' + esc(language.name) + '</span>' + (language.key === locale ? icon("check") : '') + '</a>';
   }).join("");
   document.getElementById("skip").textContent = ui.skip;
   document.getElementById("masthead").innerHTML = '<div class="shell mast-inner"><a class="brand" href="#overview">' + brand + '</a><nav class="primary-nav" aria-label="' + esc(ui.navigation) + '">' + navItems.map(([id, name]) => '<a href="#' + id + '" data-nav="' + id + '">' + esc(name) + '</a>').join("") + '</nav><details class="language"><summary aria-label="' + esc(ui.languageMenu) + '"><span>' + icon("globe") + esc(ui.short) + icon("down") + '</span></summary><div class="language-options">' + languageRows + '</div></details></div>';
   document.getElementById("footer").innerHTML = '<div class="shell footer-inner"><a class="brand" href="#overview">' + brand + '</a><span>' + esc(ui.footer) + '</span><a href="#overview">' + esc(ui.restart) + '</a></div>';
-  document.querySelector(".language").addEventListener("toggle", function () {
-    if (this.open) this.querySelectorAll("[data-edition]").forEach(link => {
-      const url = new URL(location.href);
-      url.searchParams.set("lang", link.dataset.edition);
-      link.href = url.href;
+  function refreshEditionLinks() {
+    document.querySelectorAll("[data-edition]").forEach(link => {
+      link.href = editionURL(link.dataset.edition);
     });
-  });
+  }
   document.addEventListener("click", event => {
     if (!event.target.closest(".language")) document.querySelector(".language").open = false;
   });
@@ -102,8 +108,8 @@
     const button = event.target.closest("button");
     if (!button) return;
     if (button.hasAttribute("data-enlarge")) showPhoto();
-    if (button.dataset.layout) { layout = button.dataset.layout; renderCards(); }
-    if (button.dataset.media) { currentMedia = button.dataset.media; renderMedia(); }
+    if (button.dataset.layout) { layout = button.dataset.layout; renderCards(); refreshEditionLinks(); }
+    if (button.dataset.media) { currentMedia = button.dataset.media; renderMedia(); refreshEditionLinks(); }
     if (button.hasAttribute("data-play")) {
       const player = document.createElement("iframe");
       player.src = "https://www.youtube-nocookie.com/embed/" + ui.film.id + "?autoplay=1";
@@ -123,6 +129,7 @@
     });
   }
   function route(initial) {
+    refreshEditionLinks();
     const hash = location.hash.slice(1);
     const slug = hash.startsWith("chapter/") && hash.slice(8);
     if (slug && Object.hasOwn(themes, slug)) {
@@ -131,12 +138,14 @@
       atHome = false;
       markNav("collection");
       document.title = themes[slug].title + " — " + ui.brand;
+      document.querySelector('meta[name="description"]').content = themes[slug].intro;
       window.scrollTo(0, 0);
       if (!initial) main.querySelector("h1").focus({preventScroll:true});
       return;
     }
     if (!atHome) home();
     document.title = ui.siteTitle;
+    document.querySelector('meta[name="description"]').content = ui.description;
     const target = ["overview", "collection", "media", "main"].includes(hash) ? hash : "overview";
     markNav(target === "main" ? "overview" : target);
     const section = document.getElementById(target);

@@ -2,8 +2,9 @@
 window.fieldnotesEditions = {
   en: {
     language: "English", short: "EN", brand: "Fieldnotes", siteTitle: "Fieldnotes — A personal field guide",
+    description: "An illustrated personal field guide to education, research, work, and volunteering.",
     skip: "Skip to content", home: "Overview", collection: "Collection", media: "Media notebook",
-    navigation: "Main navigation", languageMenu: "Choose language", pendingLanguage: "Coming later",
+    navigation: "Main navigation", languageMenu: "Choose language",
     tagline: "Personal portfolio", heroTitle: "A life in", heroEmphasis: "fieldnotes.",
     intro: "A personal collection of what I’m learning, the work I do, and the communities I’m part of.",
     browse: "Explore the collection", photoTitle: "Where mountains meet the sea",
