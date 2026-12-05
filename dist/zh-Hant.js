@@ -67,6 +67,11 @@ window.fieldnotesChapters["zh-Hant"] = {
     title: "志願服務", summary: "記下社區關心的事，以及夥伴們一起投入的行動。",
     intro: "一段服務經驗，往往始於在地居民提出的需求，以及願意聚在一起回應這個需求的人。",
     image: "media/volunteering.jpg", alt: "一雙戴著手套的手，在園圃裡捧著一株幼苗。", caption: "園圃裡的一雙手",
+    media: [{
+      id: "film", label: "影片", type: "youtube", videoId: "eRb6HS6_7lc", start: 427, poster: "media/volunteering-video.jpg",
+      title: "罕見家園", caption: "外部影片｜罕見疾病基金會",
+      notes: ["罕見家園（TFRD Welfare Center）英文簡介，影片從 7:07 開始播放。"],
+    }],
     essayTitle: "先聽社區怎麼說",
     essay: [
       "寫下一次服務經驗，可以先聽聽社區最關心什麼。是誰最早注意到這個需求？居民希望得到什麼樣的協助？",

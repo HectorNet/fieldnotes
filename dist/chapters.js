@@ -37,7 +37,11 @@
     if (!/^[a-zA-Z0-9_-]{11}$/.test(block.videoId || "")) return null;
     const frame = element("figure", "chapter-video");
     const player = element("iframe", "chapter-player");
-    player.src = "https://www.youtube-nocookie.com/embed/" + block.videoId;
+    const start = Number.isInteger(block.start) && block.start > 0 ? block.start : 0;
+    const params = new URLSearchParams();
+    if (start) params.set("start", String(start));
+    const embed = "https://www.youtube-nocookie.com/embed/" + block.videoId;
+    player.src = embed + (start ? "?" + params : "");
     player.title = block.title || labels.video;
     player.loading = "lazy";
     player.width = "560";
@@ -57,7 +61,8 @@
       button.addEventListener("click", () => {
         player.loading = "eager";
         player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-        player.src += "?autoplay=1";
+        params.set("autoplay", "1");
+        player.src = embed + "?" + params;
         button.replaceWith(player);
         player.focus();
       });
@@ -66,7 +71,7 @@
     const caption = element("figcaption", "chapter-caption");
     if (block.caption) caption.append(element("p", "", block.caption));
     const watch = element("a", "chapter-external", labels.externalVideo);
-    watch.href = "https://www.youtube.com/watch?v=" + block.videoId;
+    watch.href = "https://www.youtube.com/watch?v=" + block.videoId + (start ? "&t=" + start + "s" : "");
     caption.append(watch);
     const source = safeURL(block.source);
     if (source) {
