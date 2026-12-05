@@ -96,7 +96,6 @@
     if (!button) return;
     if (button.hasAttribute("data-enlarge")) showPhoto(button);
     if (button.dataset.layout) { layout = button.dataset.layout; renderCards(); refreshEditionLinks(); }
-    if (button.dataset.chapterMedia) syncMediaSelection();
   });
 
   function markNav(active) {
@@ -135,7 +134,10 @@
       markNav("collection");
       document.title = themes[slug].title + " — " + ui.brand;
       document.querySelector('meta[name="description"]').content = themes[slug].intro;
-      window.scrollTo(0, 0);
+      const selection = main.querySelector(".chapter-notebook")?.dataset.selection;
+      const target = selection && selection !== "photo" && document.getElementById("media-" + selection);
+      if (target) target.scrollIntoView({block: "start"});
+      else window.scrollTo(0, 0);
       if (!initial) main.querySelector("h1").focus({preventScroll:true});
       return;
     }

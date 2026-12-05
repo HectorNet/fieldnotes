@@ -129,6 +129,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .chapter-notebook{grid-column:2;grid-row:1/5}
 .notebook-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem}
 .notebook-toolbar .eyebrow{margin:0}
+.notebook-stack{display:grid;gap:2rem}
+.notebook-panel{scroll-margin-top:5.5rem}
+.notebook-panel+.notebook-panel{border-top:1px solid var(--rule);padding-top:1.6rem}
+.notebook-panel .chapter-text{margin-top:.55rem}
 .notebook-item-title{font-size:1.65rem;line-height:1.2;margin-bottom:.5rem}
 .notebook-panel .chapter-video{margin-top:0;background:#fffef9;padding:.55rem;border:1px solid var(--rule)}
 .chapter-cover{background:#fffef9;padding:.55rem;border:1px solid var(--rule)}

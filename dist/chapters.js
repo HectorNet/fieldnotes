@@ -90,30 +90,24 @@
     section.setAttribute("aria-labelledby", heading.id);
     const toolbar = element("div", "notebook-toolbar");
     toolbar.append(heading);
-    const panel = element("div", "notebook-panel");
-    panel.id = "chapter-media-panel";
+    const stack = element("div", "notebook-stack");
     const items = [
       { id: "photo", type: "image", label: chapter.coverLabel || labels.photo, src: chapter.image,
         alt: chapter.alt, caption: chapter.caption, credit: labels.imageCredit },
       ...(chapter.media || [])
     ];
-    const controls = element("div", "media-controls");
-    controls.setAttribute("role", "group");
-    controls.setAttribute("aria-labelledby", heading.id);
 
-    function display(item) {
-      panel.replaceChildren();
-      section.dataset.selection = item.id;
-      for (const button of controls.children) {
-        button.setAttribute("aria-pressed", String(button.dataset.chapterMedia === item.id));
-      }
+    function render(item) {
+      const panel = element("div", "notebook-panel");
+      panel.id = "media-" + item.id;
+      panel.dataset.mediaType = item.type;
       if (item.type === "youtube") {
         if (item.title) panel.append(element("h3", "notebook-item-title", item.title));
         const frame = video(item, labels);
         if (frame) panel.append(frame);
       } else if (item.type === "image") {
         const caption = [item.caption, item.credit].filter(Boolean).join(" · ");
-        const frame = figure(item.src, item.alt, caption, "chapter-cover", "eager");
+        const frame = figure(item.src, item.alt, caption, "chapter-cover", item.id === "photo" ? "eager" : "lazy");
         if (frame) {
           const image = frame.querySelector("img");
           const zoom = element("button", "chapter-photo");
@@ -128,21 +122,15 @@
         }
       }
       for (const note of item.notes || []) panel.append(element("p", "chapter-text", note));
+      return panel;
     }
 
-    if (items.length > 1) {
-      for (const item of items) {
-        const button = element("button", "", item.label);
-        button.type = "button";
-        button.dataset.chapterMedia = item.id;
-        button.setAttribute("aria-controls", panel.id);
-        button.addEventListener("click", () => display(item));
-        controls.append(button);
-      }
-      toolbar.append(controls);
+    for (const item of items) {
+      const panel = render(item);
+      if (panel.childElementCount) stack.append(panel);
     }
-    section.append(toolbar, panel);
-    display(items.find(item => item.id === selected) || items[0]);
+    if (items.some(item => item.id === selected)) section.dataset.selection = selected;
+    section.append(toolbar, stack);
     return section;
   }
 
