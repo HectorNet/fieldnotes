@@ -2,59 +2,53 @@
 
 window.fieldnotesEditions["zh-Hant"] = {
   language: "繁體中文", short: "繁中", brand: "Fieldnotes", siteTitle: "Fieldnotes｜我的田野筆記",
-  description: "一本關於求學、研究、工作與志願服務的個人筆記，用文字、照片和影片記下沿途的經歷。",
-  skip: "跳至主要內容", home: "首頁", collection: "主題索引", media: "影像筆記",
+  description: "一本關於求學、研究、工作、志願服務與個人生活的個人筆記，用文字、照片和影片記下沿途的經歷。",
+  skip: "跳至主要內容", home: "首頁", collection: "主題索引",
   navigation: "主要導覽", languageMenu: "切換語言",
   tagline: "個人作品集", heroTitle: "我的", heroEmphasis: "田野筆記",
-  intro: "這裡記下我在學些什麼、做過哪些工作，以及和社區夥伴一起參與的事。",
+  intro: "這裡記下我的學習與工作、和社區夥伴一起參與的事，也收著日常生活裡想留下的片刻。",
   browse: "瀏覽主題", photoTitle: "山與海的交界",
   photoAlt: "薄霧中，層層青山沿著海岸向遠方延伸，山腳下是湛藍的海面。",
   enlarge: "放大海岸照片", close: "關閉", collectionLabel: "依主題瀏覽",
   collectionTitle: "主題索引", layout: "主題顯示方式", grid: "以格狀顯示", list: "以清單顯示",
-  mediaLabel: "照片與影片", mediaTitle: "影像筆記", photoTab: "照片手記", filmTab: "影片",
-  photoCredit: "示意圖像，由 AI 生成",
-  photoText: [
-    "沿著山稜從左往右看，近處山坡的草木和陰影清晰可見。視線漸漸移向遠方，一層層山勢變得柔和，最遠的岬角幾乎融進天色裡。",
-    "再沿著海岸線往回看。山腳的轉折、前景的草葉，這些第一眼容易略過的細節，這時就浮現了出來。"
-  ],
-  filmTitle: "從太空看海洋", filmCredit: "外部影片｜NASA 戈達德太空飛行中心",
-  filmText: "在《Our Oceans from Space》中，NASA 戈達德太空飛行中心帶我們從太空俯瞰海洋，看看科學家如何運用衛星觀測海洋。",
-  play: "播放影片", watch: "在 YouTube 觀看", source: "NASA 影片介紹", restart: "回到首頁",
-  film: window.fieldnotesEditions.en.film,
+  photoCredit: "示意圖像，由 AI 生成", restart: "回到首頁",
   footer: "一本個人田野筆記。",
 };
 
 window.fieldnotesChapterLabels["zh-Hant"] = {
   back: "返回主題索引", imageCredit: "AI 生成示意圖",
+  notebook: "照片與影片", photo: "照片", enlarge: "放大照片", play: "播放影片",
   externalVideo: "在 YouTube 觀看", video: "YouTube 影片", resource: "查看相關資料",
 };
 
 window.fieldnotesChapters["zh-Hant"] = {
-  education: {
-    title: "學歷", summary: "從修過的課與做過的專題，回看求學歷程。",
-    intro: "每個求學階段都有一些值得記下的問題。課堂是起點，專題則讓原本抽象的想法慢慢變得具體。",
-    image: "media/education.jpg", alt: "陽光灑進大學圖書館，照亮閱覽室的長桌與書架。", caption: "閱覽室一景",
-    essayTitle: "課綱之外",
+  "education-research": {
+    title: "學歷與研究", summary: "從修過的課、追問的研究問題，到後來發表的論文。",
+    intro: "從課堂上讀過的科目、課堂裡浮現的問題，到後來寫成的論文，回看一路的求學與研究。",
+    image: "media/education.jpg", alt: "陽光灑進大學圖書館，照亮閱覽室的長桌與書架。", caption: "閱覽室一景", coverLabel: "圖書館",
+    media: [{
+      id: "desk", label: "研究桌", type: "image", src: "media/research.jpg",
+      alt: "一支筆擱在攤開的研究筆記本上，紙頁間寫滿註記與圖解。", caption: "研究桌上的筆記", credit: "AI 生成示意圖",
+    }, {
+      id: "film", label: "影片", type: "youtube", videoId: "v3dO7PhYas4", poster: "media/oceans-video.jpg",
+      title: "從太空看海洋", caption: "外部影片｜NASA 戈達德太空飛行中心",
+      notes: ["在《Our Oceans from Space》中，NASA 戈達德太空飛行中心帶我們從太空俯瞰海洋，看看科學家如何運用衛星觀測海洋。"],
+      source: "https://science.nasa.gov/svs/our-oceans-from-space-101/", sourceLabel: "NASA 影片介紹",
+    }],
+    essayTitle: "從課綱到論文",
     essay: [
-      "課程名稱讓人知道這門課讀了些什麼。至於哪些想法真正留了下來，線索有時在書頁邊的一句註記，有時在期末專題反覆追問的那個問題裡。",
-      "這裡把課堂與專題之間的關聯記下來，也收錄各階段的學位與修業資料。"
+      "課程名稱讓人知道這門課讀了些什麼。至於哪些想法真正留了下來，線索有時在書頁邊的一句註記，有時在期末專題反覆追問的那個問題裡。有時，那個問題後來就成了一篇論文想回答的事。",
+      "初讀這裡的論文，可以先找出作者想回答的問題，再挑一張圖、一段文字，或一項改變作者看法的觀察，順著證據讀下去。想再深入一些，可以循著引用資料回到論文原文。"
     ],
-    recordsTitle: "學位與學程", empty: "就讀學校與學位資料待補。",
-    fields: { institution: "學校", degree: "學位", subject: "主修領域", period: "修業期間", project: "學位論文或畢業專題" },
-    records: [],
-  },
-  research: {
-    title: "研究發表", summary: "從研究問題讀起，看看不同論文之間的關聯。",
-    intro: "每篇論文背後都有一個想弄清楚的問題。這裡收錄研究發表，也為研究方法與關鍵證據留一點篇幅。",
-    image: "media/research.jpg", alt: "一支筆擱在攤開的研究筆記本上，紙頁間寫滿註記與圖解。", caption: "研究桌上的筆記",
-    essayTitle: "一篇論文，從哪裡讀起？",
-    essay: [
-      "初讀一篇論文，可以先找出作者想回答的問題，再挑一張圖、一段文字，或一項改變作者看法的觀察，順著證據讀下去。",
-      "一則短短的研究筆記就能勾勒出這條思路。想再深入一些，可以循著引用資料回到論文原文。"
-    ],
-    recordsTitle: "精選著作", empty: "論文書目與原文連結待補。",
-    fields: { authors: "作者", venue: "期刊或研討會", year: "發表年份", publicationType: "發表類型", doi: "DOI" },
-    records: [],
+    groups: [{
+      title: "學位與學程", empty: "就讀學校與學位資料待補。",
+      fields: { institution: "學校", degree: "學位", subject: "主修領域", period: "修業期間", project: "學位論文或畢業專題" },
+      records: [],
+    }, {
+      title: "精選著作", empty: "論文書目與原文連結待補。",
+      fields: { authors: "作者", venue: "期刊或研討會", year: "發表年份", publicationType: "發表類型", doi: "DOI" },
+      records: [],
+    }],
   },
   work: {
     title: "工作經歷", summary: "透過專案裡的選擇與分工，認識每個職務的實際工作。",
@@ -80,6 +74,26 @@ window.fieldnotesChapters["zh-Hant"] = {
     ],
     recordsTitle: "服務參與", empty: "志願服務經歷與社區合作紀錄待補。",
     fields: { initiative: "服務計畫", organization: "社區合作夥伴", role: "擔任角色", period: "服務期間", contribution: "服務內容", reflection: "心得與反思" },
+    records: [],
+  },
+  "personal-life": {
+    title: "個人生活", summary: "日常的片刻、路過的風景，還有那些想記住的小事。",
+    intro: "從咖啡館靠窗的一角，到沿著海岸望去的山稜，這裡收著課業與工作之外的生活筆記。",
+    image: "media/personal-life.jpg", alt: "陽光灑在咖啡館的木桌上，桌上放著咖啡、隨身筆記本和小相機。",
+    caption: "靠窗的座位", coverLabel: "咖啡館",
+    media: [{
+      id: "coast", label: "海岸", type: "image", src: "media/hero.jpg",
+      alt: "薄霧中，層層青山沿著海岸向遠方延伸，山腳下是湛藍的海面。",
+      caption: "山與海的交界", credit: "示意圖像，由 AI 生成",
+      notes: [
+        "沿著山稜從左往右看，近處山坡的草木和陰影清晰可見。視線漸漸移向遠方，一層層山勢變得柔和，最遠的岬角幾乎融進天色裡。",
+        "再沿著海岸線往回看。山腳的轉折、前景的草葉，這些第一眼容易略過的細節，這時就浮現了出來。"
+      ],
+    }],
+    essayTitle: "把片刻留下來",
+    essay: ["照片能留住落在桌面上的光，或遠處山稜的輪廓。在旁邊寫幾句，就能把畫面外的事也留下來，像是當時聽到的聲音、閃過的念頭，或第一眼吸引自己停下來看的細節。"],
+    recordsTitle: "日常手記", empty: "個人故事與生活照片待補。",
+    fields: { place: "地點", subject: "主題", reflection: "隨筆" },
     records: [],
   },
 };

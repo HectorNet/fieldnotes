@@ -45,14 +45,100 @@
     player.allow = "encrypted-media; picture-in-picture; fullscreen";
     player.allowFullscreen = true;
     player.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.append(player);
+    const poster = safeURL(block.poster);
+    if (poster) {
+      const button = element("button", "film-poster");
+      button.type = "button";
+      const thumbnail = element("img");
+      thumbnail.src = poster;
+      thumbnail.alt = "";
+      button.setAttribute("aria-label", labels.play + " — " + player.title);
+      button.append(thumbnail, element("span", "play-disc", "▶"));
+      button.addEventListener("click", () => {
+        player.loading = "eager";
+        player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        player.src += "?autoplay=1";
+        button.replaceWith(player);
+        player.focus();
+      });
+      frame.append(button);
+    } else frame.append(player);
     const caption = element("figcaption", "chapter-caption");
     if (block.caption) caption.append(element("p", "", block.caption));
     const watch = element("a", "chapter-external", labels.externalVideo);
     watch.href = "https://www.youtube.com/watch?v=" + block.videoId;
     caption.append(watch);
+    const source = safeURL(block.source);
+    if (source) {
+      const link = element("a", "chapter-external", block.sourceLabel || labels.resource);
+      link.href = source;
+      caption.append(" · ", link);
+    }
     frame.append(caption);
     return frame;
+  }
+
+  function chapterNotebook(chapter, labels, selected) {
+    const section = element("section", "chapter-notebook");
+    const heading = element("h2", "eyebrow", labels.notebook);
+    heading.id = "chapter-media-heading";
+    section.setAttribute("aria-labelledby", heading.id);
+    const toolbar = element("div", "notebook-toolbar");
+    toolbar.append(heading);
+    const panel = element("div", "notebook-panel");
+    panel.id = "chapter-media-panel";
+    const items = [
+      { id: "photo", type: "image", label: chapter.coverLabel || labels.photo, src: chapter.image,
+        alt: chapter.alt, caption: chapter.caption, credit: labels.imageCredit },
+      ...(chapter.media || [])
+    ];
+    const controls = element("div", "media-controls");
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-labelledby", heading.id);
+
+    function display(item) {
+      panel.replaceChildren();
+      section.dataset.selection = item.id;
+      for (const button of controls.children) {
+        button.setAttribute("aria-pressed", String(button.dataset.chapterMedia === item.id));
+      }
+      if (item.type === "youtube") {
+        if (item.title) panel.append(element("h3", "notebook-item-title", item.title));
+        const frame = video(item, labels);
+        if (frame) panel.append(frame);
+      } else if (item.type === "image") {
+        const caption = [item.caption, item.credit].filter(Boolean).join(" · ");
+        const frame = figure(item.src, item.alt, caption, "chapter-cover", "eager");
+        if (frame) {
+          const image = frame.querySelector("img");
+          const zoom = element("button", "chapter-photo");
+          zoom.type = "button";
+          zoom.setAttribute("aria-label", labels.enlarge + " — " + item.caption);
+          zoom.dataset.enlarge = "";
+          zoom.dataset.title = item.caption;
+          zoom.dataset.credit = item.credit || "";
+          image.replaceWith(zoom);
+          zoom.append(image);
+          panel.append(frame);
+        }
+      }
+      for (const note of item.notes || []) panel.append(element("p", "chapter-text", note));
+    }
+
+    if (items.length > 1) {
+      for (const item of items) {
+        const button = element("button", "", item.label);
+        button.type = "button";
+        button.dataset.chapterMedia = item.id;
+        button.setAttribute("aria-controls", panel.id);
+        button.addEventListener("click", () => display(item));
+        controls.append(button);
+      }
+      toolbar.append(controls);
+    }
+    section.append(toolbar, panel);
+    display(items.find(item => item.id === selected) || items[0]);
+    return section;
   }
 
   function recordArticle(record, chapter, labels) {
@@ -93,7 +179,7 @@
     return article;
   }
 
-  window.renderChapter = function renderChapter(slug, locale = "en", ui = {}) {
+  window.renderChapter = function renderChapter(slug, locale = "en", ui = {}, selectedMedia = "photo") {
     const result = document.createDocumentFragment();
     const edition = window.fieldnotesChapters[locale] || window.fieldnotesChapters.en;
     const labels = ui.chapter || window.fieldnotesChapterLabels[locale] || window.fieldnotesChapterLabels.en;
@@ -107,8 +193,7 @@
     const title = element("h1", "chapter-title", chapter.title);
     title.tabIndex = -1;
     header.append(title, element("p", "chapter-intro", chapter.intro));
-    const cover = figure(chapter.image, chapter.alt, chapter.caption + " · " + labels.imageCredit, "chapter-cover", "eager");
-    if (cover) header.append(cover);
+    header.append(chapterNotebook(chapter, labels, selectedMedia));
     article.append(header);
 
     const body = element("div", "chapter-body");
@@ -117,11 +202,16 @@
     for (const paragraph of chapter.essay) essay.append(element("p", "chapter-text", paragraph));
     body.append(essay);
     const records = element("section", "chapter-records");
-    records.append(element("h2", "chapter-subheading", chapter.recordsTitle));
-    if (chapter.records.length) {
-      for (const record of chapter.records) records.append(recordArticle(record, chapter, labels));
-    } else {
-      records.append(element("p", "chapter-empty", chapter.empty));
+    const groups = chapter.groups || [{ title: chapter.recordsTitle, empty: chapter.empty, fields: chapter.fields, records: chapter.records }];
+    for (const group of groups) {
+      const block = element("div", "chapter-group");
+      block.append(element("h2", "chapter-subheading", group.title));
+      if (group.records.length) {
+        for (const record of group.records) block.append(recordArticle(record, group, labels));
+      } else {
+        block.append(element("p", "chapter-empty", group.empty));
+      }
+      records.append(block);
     }
     body.append(records);
     article.append(body);

@@ -4,6 +4,10 @@ window.fieldnotesChapterLabels = {
   en: {
     back: "Back to collection",
     imageCredit: "AI-generated illustration",
+    notebook: "In pictures & film",
+    photo: "Photo",
+    enlarge: "Enlarge photograph",
+    play: "Play film",
     externalVideo: "Watch on YouTube",
     video: "YouTube video",
     resource: "View resource",
@@ -15,39 +19,39 @@ window.fieldnotesChapterLabels = {
 // caption }, or { type: "youtube", videoId, title, caption }.
 window.fieldnotesChapters = {
   en: {
-    education: {
-      title: "Education",
-      summary: "The subjects, studies, and projects behind an academic journey.",
-      intro: "An academic path told through the subjects studied and the projects that brought them into focus.",
+    "education-research": {
+      title: "Education & research",
+      summary: "Studies, research questions, and the papers that grew out of them.",
+      intro: "An academic path told through the subjects studied, the questions they raised, and the publications that followed.",
       image: "media/education.jpg",
       alt: "Sunlight falls across long tables and shelves of books in a university library",
-      caption: "In the reading room",
-      essayTitle: "Beyond the syllabus",
+      caption: "In the reading room", coverLabel: "Library",
+      media: [{
+        id: "desk", label: "Research desk", type: "image", src: "media/research.jpg",
+        alt: "A pen rests on open research notebooks filled with diagrams and notes",
+        caption: "At the research desk", credit: "AI-generated illustration",
+      }, {
+        id: "film", label: "Film", type: "youtube", videoId: "v3dO7PhYas4", poster: "media/oceans-video.jpg",
+        title: "Our Oceans from Space", caption: "External film · NASA Goddard",
+        notes: ["A view of the ocean from above. NASA Goddard explores how satellites help scientists study the ocean."],
+        source: "https://science.nasa.gov/svs/our-oceans-from-space-101/", sourceLabel: "NASA film notes",
+      }],
+      essayTitle: "From the syllabus to the paper",
       essay: [
-        "A course title can tell you what was on the reading list. A margin note or a question carried into a final project can tell you what stayed with the reader.",
-        "This is a place for those connections, alongside the degrees and programs that gave them a home.",
+        "A course title can tell you what was on the reading list. A margin note or a question carried into a final project can tell you what stayed with the reader, and sometimes that question becomes the one a paper sets out to answer.",
+        "For a first reading of any paper here, start with that question. Then turn to a figure, passage, or observation that changed how the authors understood it. The citation and original paper let a reader take a closer look.",
       ],
-      recordsTitle: "Programs & degrees",
-      empty: "Personal degree and institution details are being prepared.",
-      fields: { institution: "Institution", degree: "Degree", subject: "Field of study", period: "Dates", project: "Thesis or capstone" },
-      records: [],
-    },
-    research: {
-      title: "Research & publications",
-      summary: "Research questions, published papers, and the ideas connecting them.",
-      intro: "A reading shelf for publications, with room for the questions, methods, and evidence behind each paper.",
-      image: "media/research.jpg",
-      alt: "A pen rests on open research notebooks filled with diagrams and notes",
-      caption: "At the research desk",
-      essayTitle: "Where to enter a paper",
-      essay: [
-        "For a first reading, start with the question the authors wanted to answer. Then turn to a figure, passage, or observation that changed how they understood it.",
-        "A short research note can make that route easier to follow. The citation and original paper let a reader take a closer look.",
-      ],
-      recordsTitle: "Selected publications",
-      empty: "Personal publication details and links are being prepared.",
-      fields: { authors: "Authors", venue: "Journal or conference", year: "Year", publicationType: "Publication type", doi: "DOI" },
-      records: [],
+      groups: [{
+        title: "Programs & degrees",
+        empty: "Personal degree and institution details are being prepared.",
+        fields: { institution: "Institution", degree: "Degree", subject: "Field of study", period: "Dates", project: "Thesis or capstone" },
+        records: [],
+      }, {
+        title: "Selected publications",
+        empty: "Personal publication details and links are being prepared.",
+        fields: { authors: "Authors", venue: "Journal or conference", year: "Year", publicationType: "Publication type", doi: "DOI" },
+        records: [],
+      }],
     },
     work: {
       title: "Work experience",
@@ -81,6 +85,27 @@ window.fieldnotesChapters = {
       recordsTitle: "Service & involvement",
       empty: "Personal volunteering and community partnership details are being prepared.",
       fields: { initiative: "Initiative", organization: "Community partner", role: "Role", period: "Dates", contribution: "Contribution", reflection: "Reflection" },
+      records: [],
+    },
+    "personal-life": {
+      title: "Personal life",
+      summary: "Everyday scenes, places, and small details worth remembering.",
+      intro: "A notebook for life outside work and study, from a quiet corner of a café to a view along the coast.",
+      image: "media/personal-life.jpg", alt: "A coffee cup, pocket notebook, and small camera on a sunlit café table.",
+      caption: "A seat by the window", coverLabel: "Café",
+      media: [{
+        id: "coast", label: "Coastline", type: "image", src: "media/hero.jpg",
+        alt: "Layered green mountains descend into a blue sea beneath a hazy sky.",
+        caption: "Where mountains meet the sea", credit: "Illustrative image · AI-generated",
+        notes: [
+          "Look along the ridge from left to right. The nearest slope has texture and shadow. Further along the coast, the folds grow softer until the last headland nearly disappears into the sky.",
+          "The line between land and water gives the eye a path through the image. Follow it back toward the foreground and details that were easy to overlook come into focus."
+        ],
+      }],
+      essayTitle: "A moment on the page",
+      essay: ["A photograph holds the light on a table or the shape of a distant ridge. A few lines alongside it can keep the sound of the room, a passing thought, or what first drew the eye."],
+      recordsTitle: "Everyday stories", empty: "Personal stories and snapshots will appear here.",
+      fields: { place: "Place", subject: "Subject", reflection: "Reflection" },
       records: [],
     },
   },
