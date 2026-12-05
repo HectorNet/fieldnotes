@@ -78,11 +78,6 @@ window.fieldnotesChapters = {
       image: "media/volunteering.jpg",
       alt: "Gloved hands caring for plants in a garden",
       caption: "Working in a garden",
-      media: [{
-        id: "film", label: "Film", type: "youtube", videoId: "eRb6HS6_7lc", start: 427, poster: "media/volunteering-video.jpg",
-        title: "TFRD Welfare Center", caption: "External film · Taiwan Foundation for Rare Disorders",
-        notes: ["An English introduction to the TFRD Welfare Center. Playback starts at 7:07."],
-      }],
       essayTitle: "Start with the community",
       essay: [
         "A useful account of service begins with the community’s priorities. Who identified the need, and what kind of help did they ask for?",
@@ -91,7 +86,15 @@ window.fieldnotesChapters = {
       recordsTitle: "Service & involvement",
       empty: "Personal volunteering and community partnership details are being prepared.",
       fields: { initiative: "Initiative", organization: "Community partner", role: "Role", period: "Dates", contribution: "Contribution", reflection: "Reflection" },
-      records: [],
+      // Newest first. Copy a record to add another; leave out any field you don't need.
+      records: [{
+        title: "TFRD Welfare Center English introduction",
+        organization: "Taiwan Foundation for Rare Disorders",
+        blocks: [{
+          type: "youtube", videoId: "eRb6HS6_7lc", start: 427, poster: "media/volunteering-video.jpg",
+          title: "TFRD Welfare Center English introduction", caption: "Long version · playback starts at 7:07",
+        }],
+      }],
     },
     "personal-life": {
       title: "Personal life",
