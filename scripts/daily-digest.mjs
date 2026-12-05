@@ -1,12 +1,14 @@
-// Sends yesterday's visit summary from Cloudflare Web Analytics
-// as one ntfy message: a phone push plus an email.
+// Sends yesterday's visit summary from Cloudflare Web Analytics as an ntfy
+// phone push, and writes it to digest-title.txt / digest-body.txt so the
+// workflow can email it.
 //
 // Environment (GitHub Actions secrets):
 //   CF_API_TOKEN   Cloudflare API token with "Account Analytics: Read"
 //   CF_ACCOUNT_ID  Cloudflare account ID
 //   NTFY_TOPIC     ntfy topic name (keep it long and random: anyone who knows it can read it)
-//   NOTIFY_EMAIL   address that receives the email copy (optional)
 //   DRY_RUN=1      print the message instead of sending it
+
+import { writeFileSync } from "node:fs";
 
 const TZ_OFFSET_HOURS = 8; // Taiwan
 const SITE_URL = "https://hectornet.github.io/fieldnotes/";
@@ -90,8 +92,6 @@ function buildMessage(range, stats) {
 
 async function send({ title, message }) {
   const payload = { topic: env("NTFY_TOPIC"), title, message, tags: ["bar_chart"], click: SITE_URL };
-  const email = process.env.NOTIFY_EMAIL?.trim();
-  if (email) payload.email = email;
   const response = await fetch("https://ntfy.sh/", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -102,6 +102,8 @@ async function send({ title, message }) {
 
 const range = yesterdayRange();
 const digest = buildMessage(range, await fetchStats(range));
+writeFileSync("digest-title.txt", digest.title);
+writeFileSync("digest-body.txt", digest.message);
 if (process.env.DRY_RUN === "1") console.log(digest.title + "\n\n" + digest.message);
 else {
   await send(digest);
