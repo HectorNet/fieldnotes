@@ -159,6 +159,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .chapter-body--wide .chapter-essay>.chapter-subheading{grid-column:1;grid-row:1/span 10}
 .chapter-body--wide .chapter-essay>.chapter-text{grid-column:2}
 .chapter-body--wide .chapter-records{margin-top:3.5rem;border-top:1px solid var(--rule);padding-top:2.5rem}
+/* No essay (showEssay: false): records take the whole body */
+.chapter-body--solo{display:block}
+.chapter-body.chapter-body--solo .chapter-records{margin-top:0;border-top:0;padding-top:0}
+.chapter-body--solo:not(.chapter-body--wide) .chapter-records{max-width:52rem}
 .chapter-group--timeline>.chapter-subheading{text-align:center;margin-bottom:2.25rem}
 .timeline{list-style:none;margin:0;padding:0;position:relative}
 .timeline::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--rule)}

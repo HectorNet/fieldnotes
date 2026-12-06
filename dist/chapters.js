@@ -312,11 +312,16 @@
 
     const timeline = chapter.layout === "timeline";
     const tabbed = chapter.layout === "tabs";
+    const showEssay = chapter.showEssay !== false && (chapter.essay || []).length > 0;
     const body = element("div", timeline || tabbed ? "chapter-body chapter-body--wide" : "chapter-body");
-    const essay = element("section", "chapter-essay");
-    essay.append(element("h2", "chapter-subheading", chapter.essayTitle));
-    for (const paragraph of chapter.essay) essay.append(element("p", "chapter-text", paragraph));
-    body.append(essay);
+    if (showEssay) {
+      const essay = element("section", "chapter-essay");
+      essay.append(element("h2", "chapter-subheading", chapter.essayTitle));
+      for (const paragraph of chapter.essay) essay.append(element("p", "chapter-text", paragraph));
+      body.append(essay);
+    } else {
+      body.classList.add("chapter-body--solo");
+    }
     const records = element("section", "chapter-records");
     const groups = chapter.groups || [{ title: chapter.recordsTitle, empty: chapter.empty, fields: chapter.fields, records: chapter.records }];
     groups.forEach((group, groupIndex) => {

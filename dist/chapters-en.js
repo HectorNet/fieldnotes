@@ -19,7 +19,8 @@ window.fieldnotesChapterLabels = {
 // Blocks appear in order: { type: "text", text }, { type: "image", src, alt,
 // caption }, or { type: "youtube", videoId, title, caption, start? }.
 // start is an optional playback offset in seconds.
-// Set showMedia: false on a chapter to hide its "In pictures & film" section.
+// Set showMedia: false on a chapter to hide its "In pictures & film" section,
+// and showEssay: false to hide its essay. The content stays here either way.
 window.fieldnotesChapters = {
   en: {
     "education-research": {
@@ -39,6 +40,8 @@ window.fieldnotesChapters = {
         notes: ["A view of the ocean from above. NASA Goddard explores how satellites help scientists study the ocean."],
         source: "https://science.nasa.gov/svs/our-oceans-from-space-101/", sourceLabel: "NASA film notes",
       }],
+      showMedia: false, // hidden for now
+      showEssay: false, // hidden for now
       essayTitle: "From the syllabus to the paper",
       essay: [
         "A course title can tell you what was on the reading list. A margin note or a question carried into a final project can tell you what stayed with the reader, and sometimes that question becomes the one a paper sets out to answer.",
@@ -153,6 +156,7 @@ window.fieldnotesChapters = {
       alt: "Gloved hands caring for plants in a garden",
       caption: "Working in a garden",
       showMedia: false, // image is used only as the collection card cover
+      showEssay: false, // hidden for now
       essayTitle: "Start with the community",
       essay: [
         "A useful account of service begins with the community’s priorities. Who identified the need, and what kind of help did they ask for?",

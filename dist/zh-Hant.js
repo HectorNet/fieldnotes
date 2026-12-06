@@ -35,6 +35,8 @@ window.fieldnotesChapters["zh-Hant"] = {
       notes: ["在《Our Oceans from Space》中，NASA 戈達德太空飛行中心帶我們從太空俯瞰海洋，看看科學家如何運用衛星觀測海洋。"],
       source: "https://science.nasa.gov/svs/our-oceans-from-space-101/", sourceLabel: "NASA 影片介紹",
     }],
+    showMedia: false, // 暫時隱藏
+    showEssay: false, // 暫時隱藏
     essayTitle: "從課綱到論文",
     essay: [
       "課程名稱讓人知道這門課讀了些什麼。至於哪些想法真正留了下來，線索有時在書頁邊的一句註記，有時在期末專題反覆追問的那個問題裡。有時，那個問題後來就成了一篇論文想回答的事。",
@@ -131,6 +133,7 @@ window.fieldnotesChapters["zh-Hant"] = {
     intro: "一段服務經驗，往往始於在地居民提出的需求，以及願意聚在一起回應這個需求的人。",
     image: "media/volunteering.jpg", alt: "一雙戴著手套的手，在園圃裡捧著一株幼苗。", caption: "園圃裡的一雙手",
     showMedia: false,
+    showEssay: false, // 暫時隱藏
     essayTitle: "先聽社區怎麼說",
     essay: [
       "寫下一次服務經驗，可以先聽聽社區最關心什麼。是誰最早注意到這個需求？居民希望得到什麼樣的協助？",
