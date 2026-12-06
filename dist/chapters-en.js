@@ -23,7 +23,8 @@ window.fieldnotesChapterLabels = {
 // Set showMedia: false on a chapter to hide its "In pictures & film" section,
 // showMediaLabel: false to hide only that section's label, showIntro: false to
 // hide the line under the title, and showEssay: false to hide its essay. The
-// content stays here either way.
+// content stays here either way. coverNotes adds paragraphs under the cover
+// photo, like notes on a media item.
 window.fieldnotesChapters = {
   en: {
     "education-research": {
@@ -162,6 +163,7 @@ window.fieldnotesChapters = {
       image: "media/volunteering.jpg",
       alt: "Gloved hands caring for plants in a garden",
       caption: "Working in a garden",
+      showIntro: false, // hidden for now
       showMedia: false, // image is used only as the collection card cover
       showEssay: false, // hidden for now
       essayTitle: "Start with the community",
@@ -189,6 +191,9 @@ window.fieldnotesChapters = {
       intro: "A notebook for life outside work and study, from a quiet corner of a café to a view along the coast.",
       image: "media/personal-life.jpg", alt: "A coffee cup, pocket notebook, and small camera on a sunlit café table.",
       caption: "A seat by the window", coverLabel: "Café",
+      showIntro: false, // the intro is shown under the cover photo instead
+      showMediaLabel: false, // hidden for now
+      coverNotes: ["A notebook for life outside work and study, from a quiet corner of a café to a view along the coast."],
       media: [{
         id: "coast", label: "Coastline", type: "image", src: "media/hero.jpg",
         alt: "Layered green mountains descend into a blue sea beneath a hazy sky.",

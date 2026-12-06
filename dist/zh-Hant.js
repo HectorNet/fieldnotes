@@ -137,6 +137,7 @@ window.fieldnotesChapters["zh-Hant"] = {
     intro: "一段服務經驗，往往始於在地居民提出的需求，以及願意聚在一起回應這個需求的人。",
     image: "media/volunteering.jpg", alt: "一雙戴著手套的手，在園圃裡捧著一株幼苗。", caption: "園圃裡的一雙手",
     showMedia: false,
+    showIntro: false, // 暫時隱藏
     showEssay: false, // 暫時隱藏
     essayTitle: "先聽社區怎麼說",
     essay: [
@@ -161,6 +162,9 @@ window.fieldnotesChapters["zh-Hant"] = {
     intro: "從咖啡館靠窗的一角，到沿著海岸望去的山稜，這裡收著課業與工作之外的生活筆記。",
     image: "media/personal-life.jpg", alt: "陽光灑在咖啡館的木桌上，桌上放著咖啡、隨身筆記本和小相機。",
     caption: "靠窗的座位", coverLabel: "咖啡館",
+    showIntro: false, // 簡介改放在封面照片下方
+    showMediaLabel: false, // 暫時隱藏
+    coverNotes: ["從咖啡館靠窗的一角，到沿著海岸望去的山稜，這裡收著課業與工作之外的生活筆記。"],
     media: [{
       id: "coast", label: "海岸", type: "image", src: "media/hero.jpg",
       alt: "薄霧中，層層青山沿著海岸向遠方延伸，山腳下是湛藍的海面。",
