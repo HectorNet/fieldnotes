@@ -18,7 +18,8 @@ window.fieldnotesChapterLabels = {
 // (a list of short lines shown as bullets), links and blocks.
 // Blocks appear in order: { type: "text", text }, { type: "image", src, alt,
 // caption }, or { type: "youtube", videoId, title, caption, start? }.
-// start is an optional playback offset in seconds.
+// start is an optional playback offset in seconds. showCaption: false on a
+// youtube block hides the line under the film (caption and YouTube link).
 // Set showMedia: false on a chapter to hide its "In pictures & film" section,
 // and showEssay: false to hide its essay. The content stays here either way.
 window.fieldnotesChapters = {
@@ -109,6 +110,7 @@ window.fieldnotesChapters = {
       image: "media/work.jpg",
       alt: "Natural light falling across a studio workspace",
       caption: "A place to work",
+      showEssay: false, // hidden for now
       essayTitle: "The work behind a role",
       essay: [
         "A job title gives a project some context. The brief, an early sketch, or a decision made under a constraint can bring the actual work into view.",
@@ -172,6 +174,7 @@ window.fieldnotesChapters = {
         blocks: [{
           type: "youtube", videoId: "eRb6HS6_7lc", start: 427, poster: "media/volunteering-video.jpg",
           title: "TFRD Welfare Center English introduction", caption: "Long version · playback starts at 7:07",
+          showCaption: false, // hidden for now
         }],
       }],
     },

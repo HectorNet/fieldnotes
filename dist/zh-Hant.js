@@ -92,6 +92,7 @@ window.fieldnotesChapters["zh-Hant"] = {
     title: "工作經歷", summary: "透過專案裡的選擇與分工，認識每個職務的實際工作。",
     intro: "從團隊遇到的問題，到推動專案前進的幾個決定，這些細節讓一份工作的面貌更清楚。",
     image: "media/work.jpg", alt: "窗外的自然光照進工作室，灑在書桌和座椅上。", caption: "工作室一角",
+    showEssay: false, // 暫時隱藏
     essayTitle: "職稱背後的工作",
     essay: [
       "職稱交代了一個人在專案中的位置。一份需求說明、一張初稿，或是資源有限時做的取捨，則能讓人看見工作實際如何進行。",
@@ -148,6 +149,7 @@ window.fieldnotesChapters["zh-Hant"] = {
       blocks: [{
         type: "youtube", videoId: "eRb6HS6_7lc", start: 427, poster: "media/volunteering-video.jpg",
         title: "罕見家園 TFRD Welfare Center 英文簡介", caption: "長版｜影片從 7:07 開始播放",
+        showCaption: false, // 暫時隱藏
       }],
     }],
   },

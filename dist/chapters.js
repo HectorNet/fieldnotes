@@ -68,6 +68,7 @@
       });
       frame.append(button);
     } else frame.append(player);
+    if (block.showCaption === false) return frame;
     const caption = element("figcaption", "chapter-caption");
     if (block.caption) caption.append(element("p", "", block.caption));
     const watch = element("a", "chapter-external", labels.externalVideo);
@@ -104,7 +105,8 @@
       if (item.type === "youtube") {
         const frame = video(item, labels);
         if (frame) {
-          if (item.title) frame.querySelector("figcaption").prepend(element("h3", "notebook-item-title", item.title));
+          const caption = frame.querySelector("figcaption");
+          if (item.title && caption) caption.prepend(element("h3", "notebook-item-title", item.title));
           panel.append(frame);
         }
       } else if (item.type === "image") {
