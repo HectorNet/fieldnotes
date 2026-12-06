@@ -14,7 +14,8 @@ window.fieldnotesChapterLabels = {
   },
 };
 
-// A record has a title, the relevant fields below, and optional links and blocks.
+// A record has a title, the relevant fields below, and optional summary, points
+// (a list of short lines shown as bullets), links and blocks.
 // Blocks appear in order: { type: "text", text }, { type: "image", src, alt,
 // caption }, or { type: "youtube", videoId, title, caption, start? }.
 // start is an optional playback offset in seconds.
@@ -43,16 +44,59 @@ window.fieldnotesChapters = {
         "A course title can tell you what was on the reading list. A margin note or a question carried into a final project can tell you what stayed with the reader, and sometimes that question becomes the one a paper sets out to answer.",
         "For a first reading of any paper here, start with that question. Then turn to a figure, passage, or observation that changed how the authors understood it. The citation and original paper let a reader take a closer look.",
       ],
+      // "tabs" lists each group's records as tabs beside one open record. A tab's
+      // label is `tab`, or else the record's institution, organization or title.
+      layout: "tabs",
+      // Sample records for the template: replace them with your own, newest first.
       groups: [{
         title: "Programs & degrees",
         empty: "Personal degree and institution details are being prepared.",
         fields: { institution: "Institution", degree: "Degree", subject: "Field of study", period: "Dates", project: "Thesis or capstone" },
-        records: [],
+        records: [{
+          title: "MSc in Marine Ecology",
+          institution: "Westbrook University",
+          period: "2019 – 2021",
+          points: [
+            "Compared how seagrass meadows in three bays recovered after back-to-back storms.",
+            "Planned and led a dive survey across three seasons.",
+          ],
+          project: "Seagrass recovery after repeated coastal storms",
+        }, {
+          title: "BSc in Environmental Science",
+          institution: "Lakeside College",
+          period: "2015 – 2019",
+          points: [
+            "Took coursework in ecological statistics and GIS.",
+            "Worked two years as a teaching assistant at the department’s field camp.",
+          ],
+          project: "Mapping urban tree cover from aerial photographs",
+        }, {
+          title: "Certificate in Scientific Diving",
+          institution: "Harbor Dive Academy",
+          period: "2018",
+          points: ["Trained in underwater transects, sampling and dive safety."],
+        }],
       }, {
         title: "Selected publications",
         empty: "Personal publication details and links are being prepared.",
         fields: { authors: "Authors", venue: "Journal or conference", year: "Year", publicationType: "Publication type", doi: "DOI" },
-        records: [],
+        records: [{
+          tab: "Seagrass recovery · 2022",
+          title: "Seagrass meadow recovery after repeated coastal storms",
+          year: "2022",
+          summary: "Four years of monitoring in three bays showed that sediment stability predicted recovery better than storm strength.",
+          authors: "A. Chen, R. Patel, M. Okafor",
+          venue: "Journal of Coastal Ecology",
+          publicationType: "Journal article",
+        }, {
+          tab: "Tree cover mapping · 2020",
+          title: "Estimating urban tree cover from low-cost aerial photographs",
+          year: "2020",
+          summary: "A classifier trained on phone-grade aerial images came close to commercial satellite imagery in accuracy.",
+          authors: "A. Chen, L. Moreau",
+          venue: "Proceedings of the Urban Remote Sensing Workshop",
+          publicationType: "Conference paper",
+        }],
       }],
     },
     work: {

@@ -173,14 +173,94 @@
     }
   }
 
+  function recordPoints(record) {
+    const points = (record.points || []).filter(Boolean);
+    if (!points.length) return null;
+    const list = element("ul", "record-points");
+    for (const point of points) list.append(element("li", "", point));
+    return list;
+  }
+
   function recordArticle(record, chapter, labels) {
     const article = element("article", "chapter-record");
     article.append(element("h3", "chapter-record-title", record.title));
     const details = recordDetails(record, chapter.fields);
     if (details) article.append(details);
     if (record.summary) article.append(element("p", "chapter-record-summary", record.summary));
+    const points = recordPoints(record);
+    if (points) article.append(points);
     recordExtras(article, record, labels);
     return article;
+  }
+
+  // Tabs: a list of short labels beside one open record. The label is
+  // record.tab, or else its institution, organization or title.
+  function tabPanel(record, group, labels) {
+    const panel = element("div", "tabs-panel");
+    const heading = element("h3", "tabs-title", record.title);
+    const where = record.institution || record.organization;
+    if (where) heading.append(" ", element("span", "tabs-where", "@ " + where));
+    panel.append(heading);
+    const when = record.period || record.year;
+    if (when) panel.append(element("p", "tabs-period", String(when)));
+    if (record.summary) panel.append(element("p", "tabs-summary", record.summary));
+    const points = recordPoints(record);
+    if (points) panel.append(points);
+    const skip = new Set(["institution", "organization", record.period ? "period" : "year"]);
+    for (const key of Object.keys(group.fields)) if (record[key] === record.title) skip.add(key);
+    const details = recordDetails(record, group.fields, skip);
+    if (details) {
+      details.classList.add("tabs-meta");
+      panel.append(details);
+    }
+    recordExtras(panel, record, labels);
+    return panel;
+  }
+
+  function recordTabs(group, idBase, labels) {
+    const wrap = element("div", "tabs");
+    const list = element("div", "tabs-list");
+    const panels = element("div", "tabs-panels");
+    list.setAttribute("role", "tablist");
+    list.setAttribute("aria-label", group.title);
+    const tabs = group.records.map((record, index) => {
+      const tab = element("button", "tabs-tab", record.tab || record.institution || record.organization || record.title);
+      const panel = tabPanel(record, group, labels);
+      tab.type = "button";
+      tab.id = idBase + "-tab-" + index;
+      panel.id = idBase + "-panel-" + index;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", panel.id);
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.tabIndex = 0;
+      list.append(tab);
+      panels.append(panel);
+      return { tab, panel };
+    });
+    function select(index, focus) {
+      tabs.forEach(({ tab, panel }, i) => {
+        tab.setAttribute("aria-selected", String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panel.hidden = i !== index;
+      });
+      if (focus) tabs[index].tab.focus();
+    }
+    list.addEventListener("click", event => {
+      const index = tabs.findIndex(({ tab }) => tab === event.target.closest('[role="tab"]'));
+      if (index >= 0) select(index, false);
+    });
+    list.addEventListener("keydown", event => {
+      const current = tabs.findIndex(({ tab }) => tab === document.activeElement);
+      const last = tabs.length - 1;
+      const next = { ArrowDown: current + 1, ArrowRight: current + 1, ArrowUp: current - 1, ArrowLeft: current - 1, Home: 0, End: last }[event.key];
+      if (current < 0 || next === undefined) return;
+      event.preventDefault();
+      select((next + tabs.length) % tabs.length, true);
+    });
+    select(0, false);
+    wrap.append(list, panels);
+    return wrap;
   }
 
   // One entry of a timeline: the card sits on alternating sides of the rail,
@@ -199,6 +279,8 @@
     card.append(element("h3", "timeline-title", heading));
     if (record.organization) card.append(element("p", "timeline-org", record.organization));
     if (record.summary) card.append(element("p", "timeline-summary", record.summary));
+    const points = recordPoints(record);
+    if (points) card.append(points);
     const skip = new Set(["period", "organization"]);
     if (record.role === heading) skip.add("role");
     const details = recordDetails(record, group.fields, skip);
@@ -229,17 +311,21 @@
     article.append(header);
 
     const timeline = chapter.layout === "timeline";
-    const body = element("div", timeline ? "chapter-body chapter-body--timeline" : "chapter-body");
+    const tabbed = chapter.layout === "tabs";
+    const body = element("div", timeline || tabbed ? "chapter-body chapter-body--wide" : "chapter-body");
     const essay = element("section", "chapter-essay");
     essay.append(element("h2", "chapter-subheading", chapter.essayTitle));
     for (const paragraph of chapter.essay) essay.append(element("p", "chapter-text", paragraph));
     body.append(essay);
     const records = element("section", "chapter-records");
     const groups = chapter.groups || [{ title: chapter.recordsTitle, empty: chapter.empty, fields: chapter.fields, records: chapter.records }];
-    for (const group of groups) {
+    groups.forEach((group, groupIndex) => {
       const block = element("div", "chapter-group");
       block.append(element("h2", "chapter-subheading", group.title));
-      if (group.records.length && timeline) {
+      if (group.records.length && tabbed) {
+        block.classList.add("chapter-group--tabs");
+        block.append(recordTabs(group, slug + "-" + groupIndex, labels));
+      } else if (group.records.length && timeline) {
         block.classList.add("chapter-group--timeline");
         const list = element("ol", "timeline");
         for (const record of group.records) list.append(timelineItem(record, group, labels));
@@ -250,7 +336,7 @@
         block.append(element("p", "chapter-empty", group.empty));
       }
       records.append(block);
-    }
+    });
     body.append(records);
     article.append(body);
     result.append(article);

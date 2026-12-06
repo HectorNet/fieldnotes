@@ -40,14 +40,50 @@ window.fieldnotesChapters["zh-Hant"] = {
       "課程名稱讓人知道這門課讀了些什麼。至於哪些想法真正留了下來，線索有時在書頁邊的一句註記，有時在期末專題反覆追問的那個問題裡。有時，那個問題後來就成了一篇論文想回答的事。",
       "初讀這裡的論文，可以先找出作者想回答的問題，再挑一張圖、一段文字，或一項改變作者看法的觀察，順著證據讀下去。想再深入一些，可以循著引用資料回到論文原文。"
     ],
+    // "tabs"：每組資料以分頁呈現。分頁名稱取自 tab，沒有時依序用 institution、organization、title。
+    layout: "tabs",
+    // 範本用的示意資料，請換成自己的資料，新的放最前面。
     groups: [{
       title: "學位與學程", empty: "就讀學校與學位資料待補。",
       fields: { institution: "學校", degree: "學位", subject: "主修領域", period: "修業期間", project: "學位論文或畢業專題" },
-      records: [],
+      records: [{
+        title: "海洋生態學碩士",
+        institution: "西溪大學",
+        period: "2019 – 2021",
+        points: ["比較三處海灣的海草床在連續颱風後的復原速度。", "規劃並帶領跨三個季節的潛水調查。"],
+        project: "海草床在連續颱風後的復原",
+      }, {
+        title: "環境科學學士",
+        institution: "湖畔學院",
+        period: "2015 – 2019",
+        points: ["修習生態統計與地理資訊系統。", "在系上的野外生態營擔任兩年助教。"],
+        project: "以空拍照片估算都市樹冠覆蓋率",
+      }, {
+        title: "科學潛水證照",
+        institution: "港灣潛水學院",
+        period: "2018",
+        points: ["完成水下樣線調查、採樣與潛水安全訓練。"],
+      }],
     }, {
       title: "精選著作", empty: "論文書目與原文連結待補。",
       fields: { authors: "作者", venue: "期刊或研討會", year: "發表年份", publicationType: "發表類型", doi: "DOI" },
-      records: [],
+      records: [{
+        tab: "海草復原・2022",
+        title: "海草床在連續颱風後的復原過程",
+        year: "2022",
+        summary: "在三處海灣追蹤四年，發現底質穩定度比颱風強度更能預測復原速度。",
+        authors: "陳安、R. Patel、M. Okafor",
+        venue: "海岸生態學報",
+        publicationType: "期刊論文",
+      }, {
+        tab: "樹冠估算・2020",
+        title: "以低成本空拍照片估算都市樹冠覆蓋率",
+        year: "2020",
+        summary: "以手機等級相機拍攝的空拍影像訓練分類模型，準確度接近商用衛星影像。",
+        authors: "陳安、L. Moreau",
+        venue: "都市遙測研討會論文集",
+        publicationType: "研討會論文",
+      }],
     }],
   },
   work: {
