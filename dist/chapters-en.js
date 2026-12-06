@@ -69,8 +69,37 @@ window.fieldnotesChapters = {
       ],
       recordsTitle: "Roles & projects",
       empty: "Personal roles, employers, and project details are being prepared.",
+      // "timeline" shows records on a centred rail, cards alternating left and right.
+      // Each card shows period, title (or role), organization and summary; any other
+      // field below appears under the summary. The year beside the dot comes from
+      // `year`, or else the first four-digit number in `period`.
+      layout: "timeline",
       fields: { role: "Role", organization: "Organization", period: "Dates", team: "Team", contribution: "Contribution", outcome: "Outcome" },
-      records: [],
+      // Sample records for the template: replace them with your own, newest first.
+      records: [{
+        title: "Lead Product Designer",
+        organization: "Harbor & Pine Studio",
+        period: "2023 – present",
+        summary: "Leads design for a field-research app used by small conservation teams, from the first interviews to the shipped release.",
+        team: "Five designers and engineers",
+        outcome: "Adopted by three partner organizations in its first year",
+      }, {
+        title: "Product Designer",
+        organization: "Lumen Labs",
+        period: "2020 – 2023",
+        summary: "Redesigned onboarding for a scheduling tool and set up the team’s first shared component library.",
+        outcome: "Onboarding cut from seven steps to three",
+      }, {
+        title: "UX Researcher",
+        organization: "City Library Network",
+        period: "2018 – 2020",
+        summary: "Ran interviews and usability studies that shaped a new catalogue search across twelve branches.",
+      }, {
+        title: "Junior Designer",
+        organization: "Northfield Print Co.",
+        period: "2016 – 2018",
+        summary: "Designed posters, visitor guides and wayfinding for local museums and festivals.",
+      }],
     },
     volunteering: {
       title: "Volunteering",

@@ -136,12 +136,10 @@
     return section;
   }
 
-  function recordArticle(record, chapter, labels) {
-    const article = element("article", "chapter-record");
-    article.append(element("h3", "chapter-record-title", record.title));
+  function recordDetails(record, fields, skip = new Set()) {
     const details = element("dl", "chapter-meta");
-    for (const [key, label] of Object.entries(chapter.fields)) {
-      if (!record[key]) continue;
+    for (const [key, label] of Object.entries(fields)) {
+      if (!record[key] || skip.has(key)) continue;
       const pair = element("div", "chapter-meta-pair");
       const value = element("dd");
       if (key === "doi" && /^10\.\d{4,9}\/\S+$/i.test(record[key])) {
@@ -154,8 +152,10 @@
       pair.append(element("dt", "", label), value);
       details.append(pair);
     }
-    if (details.childElementCount) article.append(details);
-    if (record.summary) article.append(element("p", "chapter-record-summary", record.summary));
+    return details.childElementCount ? details : null;
+  }
+
+  function recordExtras(article, record, labels) {
     for (const block of record.blocks || []) {
       if (!block) continue;
       let content;
@@ -171,7 +171,44 @@
       link.href = url;
       article.append(link);
     }
+  }
+
+  function recordArticle(record, chapter, labels) {
+    const article = element("article", "chapter-record");
+    article.append(element("h3", "chapter-record-title", record.title));
+    const details = recordDetails(record, chapter.fields);
+    if (details) article.append(details);
+    if (record.summary) article.append(element("p", "chapter-record-summary", record.summary));
+    recordExtras(article, record, labels);
     return article;
+  }
+
+  // One entry of a timeline: the card sits on alternating sides of the rail,
+  // with its year on the other side. The year comes from record.year or the
+  // first four-digit number in record.period.
+  function timelineItem(record, group, labels) {
+    const item = element("li", "timeline-item");
+    const year = record.year || (String(record.period || "").match(/\d{4}/) || [])[0];
+    const marker = element("span", "timeline-year", year ? String(year) : "");
+    const dot = element("span", "timeline-dot");
+    marker.setAttribute("aria-hidden", "true");
+    dot.setAttribute("aria-hidden", "true");
+    const card = element("article", "timeline-card");
+    const heading = record.title || record.role;
+    if (record.period) card.append(element("p", "timeline-period", record.period));
+    card.append(element("h3", "timeline-title", heading));
+    if (record.organization) card.append(element("p", "timeline-org", record.organization));
+    if (record.summary) card.append(element("p", "timeline-summary", record.summary));
+    const skip = new Set(["period", "organization"]);
+    if (record.role === heading) skip.add("role");
+    const details = recordDetails(record, group.fields, skip);
+    if (details) {
+      details.classList.add("timeline-meta");
+      card.append(details);
+    }
+    recordExtras(card, record, labels);
+    item.append(marker, dot, card);
+    return item;
   }
 
   window.renderChapter = function renderChapter(slug, locale = "en", ui = {}, selectedMedia = "photo") {
@@ -191,7 +228,8 @@
     if (chapter.showMedia !== false) header.append(chapterNotebook(chapter, labels, selectedMedia));
     article.append(header);
 
-    const body = element("div", "chapter-body");
+    const timeline = chapter.layout === "timeline";
+    const body = element("div", timeline ? "chapter-body chapter-body--timeline" : "chapter-body");
     const essay = element("section", "chapter-essay");
     essay.append(element("h2", "chapter-subheading", chapter.essayTitle));
     for (const paragraph of chapter.essay) essay.append(element("p", "chapter-text", paragraph));
@@ -201,7 +239,12 @@
     for (const group of groups) {
       const block = element("div", "chapter-group");
       block.append(element("h2", "chapter-subheading", group.title));
-      if (group.records.length) {
+      if (group.records.length && timeline) {
+        block.classList.add("chapter-group--timeline");
+        const list = element("ol", "timeline");
+        for (const record of group.records) list.append(timelineItem(record, group, labels));
+        block.append(list);
+      } else if (group.records.length) {
         for (const record of group.records) block.append(recordArticle(record, group, labels));
       } else {
         block.append(element("p", "chapter-empty", group.empty));

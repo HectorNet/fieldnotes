@@ -60,8 +60,35 @@ window.fieldnotesChapters["zh-Hant"] = {
       "寫下專案的來龍去脈時，也值得交代哪些部分由我負責，哪些成果來自團隊合作，讓每個人的付出都有跡可循。"
     ],
     recordsTitle: "職務與專案", empty: "任職單位、職務與專案資料待補。",
+    // "timeline"：經歷排在中央時間軸上，卡片左右交錯。圓點旁的年份取自 year，
+    // 沒有 year 時取 period 裡第一個四位數字。
+    layout: "timeline",
     fields: { role: "職務", organization: "任職單位", period: "任職期間", team: "團隊", contribution: "負責項目", outcome: "成果" },
-    records: [],
+    // 範本用的示意資料，請換成自己的經歷，新的放最前面。
+    records: [{
+      title: "產品設計主管",
+      organization: "港松設計工作室",
+      period: "2023 – 至今",
+      summary: "負責一款田野調查 App 的設計，服務小型保育團隊，從第一輪訪談一路做到正式上線。",
+      team: "設計與工程共五人",
+      outcome: "上線第一年有三個合作單位採用",
+    }, {
+      title: "產品設計師",
+      organization: "流明實驗室",
+      period: "2020 – 2023",
+      summary: "重新設計排程工具的新手引導流程，並建立團隊第一套共用元件庫。",
+      outcome: "新手引導從七個步驟縮減為三個",
+    }, {
+      title: "使用者研究員",
+      organization: "城市圖書館聯盟",
+      period: "2018 – 2020",
+      summary: "透過訪談與易用性測試，規劃橫跨十二間分館的新版館藏搜尋。",
+    }, {
+      title: "初階設計師",
+      organization: "北原印刷",
+      period: "2016 – 2018",
+      summary: "為在地博物館與藝術節設計海報、導覽手冊與指標系統。",
+    }],
   },
   volunteering: {
     title: "志願服務", summary: "記下社區關心的事，以及夥伴們一起投入的行動。",
