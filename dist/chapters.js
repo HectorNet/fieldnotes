@@ -186,16 +186,27 @@
     return list;
   }
 
-  function recordArticle(record, chapter, labels) {
-    const article = element("article", "chapter-record");
-    article.append(element("h3", "chapter-record-title", record.title));
-    const details = recordDetails(record, chapter.fields);
-    if (details) article.append(details);
-    if (record.summary) article.append(element("p", "chapter-record-summary", record.summary));
+  // Every record, in a list or on a timeline, is the same card: period, title
+  // (or role), organization, summary, points, other fields, then blocks and links.
+  function recordCard(record, fields, labels, className) {
+    const card = element("article", "record-card" + (className ? " " + className : ""));
+    const heading = record.title || record.role;
+    const where = record.organization || record.institution;
+    if (record.period) card.append(element("p", "record-period", record.period));
+    card.append(element("h3", "record-title", heading));
+    if (where) card.append(element("p", "record-org", where));
+    if (record.summary) card.append(element("p", "record-summary", record.summary));
     const points = recordPoints(record);
-    if (points) article.append(points);
-    recordExtras(article, record, labels);
-    return article;
+    if (points) card.append(points);
+    const skip = new Set(["period", "organization", "institution"]);
+    for (const key of Object.keys(fields)) if (record[key] === heading) skip.add(key);
+    const details = recordDetails(record, fields, skip);
+    if (details) {
+      details.classList.add("record-meta");
+      card.append(details);
+    }
+    recordExtras(card, record, labels);
+    return card;
   }
 
   // Tabs: a list of short labels beside one open record. The label is
@@ -207,15 +218,15 @@
     if (where) heading.append(" ", element("span", "tabs-where", "@ " + where));
     panel.append(heading);
     const when = record.period || record.year;
-    if (when) panel.append(element("p", "tabs-period", String(when)));
-    if (record.summary) panel.append(element("p", "tabs-summary", record.summary));
+    if (when) panel.append(element("p", "record-period tabs-period", String(when)));
+    if (record.summary) panel.append(element("p", "record-summary", record.summary));
     const points = recordPoints(record);
     if (points) panel.append(points);
     const skip = new Set(["institution", "organization", record.period ? "period" : "year"]);
     for (const key of Object.keys(group.fields)) if (record[key] === record.title) skip.add(key);
     const details = recordDetails(record, group.fields, skip);
     if (details) {
-      details.classList.add("tabs-meta");
+      details.classList.add("record-meta");
       panel.append(details);
     }
     recordExtras(panel, record, labels);
@@ -278,23 +289,7 @@
     const dot = element("span", "timeline-dot");
     marker.setAttribute("aria-hidden", "true");
     dot.setAttribute("aria-hidden", "true");
-    const card = element("article", "timeline-card");
-    const heading = record.title || record.role;
-    if (record.period) card.append(element("p", "timeline-period", record.period));
-    card.append(element("h3", "timeline-title", heading));
-    if (record.organization) card.append(element("p", "timeline-org", record.organization));
-    if (record.summary) card.append(element("p", "timeline-summary", record.summary));
-    const points = recordPoints(record);
-    if (points) card.append(points);
-    const skip = new Set(["period", "organization"]);
-    if (record.role === heading) skip.add("role");
-    const details = recordDetails(record, group.fields, skip);
-    if (details) {
-      details.classList.add("timeline-meta");
-      card.append(details);
-    }
-    recordExtras(card, record, labels);
-    item.append(marker, dot, card);
+    item.append(marker, dot, recordCard(record, group.fields, labels, "timeline-card"));
     return item;
   }
 
@@ -319,6 +314,11 @@
     const timeline = chapter.layout === "timeline";
     const tabbed = chapter.layout === "tabs";
     const showEssay = chapter.showEssay !== false && (chapter.essay || []).length > 0;
+    const showRecords = chapter.showRecords !== false;
+    if (!showEssay && !showRecords) {
+      result.append(article);
+      return result;
+    }
     const body = element("div", timeline || tabbed ? "chapter-body chapter-body--wide" : "chapter-body");
     if (showEssay) {
       const essay = element("section", "chapter-essay");
@@ -342,13 +342,15 @@
         for (const record of group.records) list.append(timelineItem(record, group, labels));
         block.append(list);
       } else if (group.records.length) {
-        for (const record of group.records) block.append(recordArticle(record, group, labels));
+        const list = element("div", "record-list");
+        for (const record of group.records) list.append(recordCard(record, group.fields, labels));
+        block.append(list);
       } else {
         block.append(element("p", "chapter-empty", group.empty));
       }
       records.append(block);
     });
-    body.append(records);
+    if (showRecords) body.append(records);
     article.append(body);
     result.append(article);
     return result;

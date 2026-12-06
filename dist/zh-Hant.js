@@ -174,6 +174,8 @@ window.fieldnotesChapters["zh-Hant"] = {
         "再沿著海岸線往回看。山腳的轉折、前景的草葉，這些第一眼容易略過的細節，這時就浮現了出來。"
       ],
     }],
+    showEssay: false, // 暫時隱藏
+    showRecords: false, // 暫時隱藏
     essayTitle: "把片刻留下來",
     essay: ["照片能留住落在桌面上的光，或遠處山稜的輪廓。在旁邊寫幾句，就能把畫面外的事也留下來，像是當時聽到的聲音、閃過的念頭，或第一眼吸引自己停下來看的細節。"],
     recordsTitle: "日常手記", empty: "個人故事與生活照片待補。",

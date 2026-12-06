@@ -22,8 +22,9 @@ window.fieldnotesChapterLabels = {
 // youtube block hides the line under the film (caption and YouTube link).
 // Set showMedia: false on a chapter to hide its "In pictures & film" section,
 // showMediaLabel: false to hide only that section's label, showIntro: false to
-// hide the line under the title, and showEssay: false to hide its essay. The
-// content stays here either way. coverNotes adds paragraphs under the cover
+// hide the line under the title, showEssay: false to hide its essay, and
+// showRecords: false to hide its records section (headings and empty notes
+// included). The content stays here either way. coverNotes adds paragraphs under the cover
 // photo, like notes on a media item.
 window.fieldnotesChapters = {
   en: {
@@ -203,6 +204,8 @@ window.fieldnotesChapters = {
           "The line between land and water gives the eye a path through the image. Follow it back toward the foreground and details that were easy to overlook come into focus."
         ],
       }],
+      showEssay: false, // hidden for now
+      showRecords: false, // hidden for now
       essayTitle: "A moment on the page",
       essay: ["A photograph holds the light on a table or the shape of a distant ridge. A few lines alongside it can keep the sound of the room, a passing thought, or what first drew the eye."],
       recordsTitle: "Everyday stories", empty: "Personal stories and snapshots will appear here.",
