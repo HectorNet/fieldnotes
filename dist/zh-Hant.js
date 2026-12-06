@@ -35,6 +35,7 @@ window.fieldnotesChapters["zh-Hant"] = {
       notes: ["在《Our Oceans from Space》中，NASA 戈達德太空飛行中心帶我們從太空俯瞰海洋，看看科學家如何運用衛星觀測海洋。"],
       source: "https://science.nasa.gov/svs/our-oceans-from-space-101/", sourceLabel: "NASA 影片介紹",
     }],
+    showIntro: false, // 暫時隱藏
     showMedia: false, // 暫時隱藏
     showEssay: false, // 暫時隱藏
     essayTitle: "從課綱到論文",
@@ -92,6 +93,8 @@ window.fieldnotesChapters["zh-Hant"] = {
     title: "工作經歷", summary: "透過專案裡的選擇與分工，認識每個職務的實際工作。",
     intro: "從團隊遇到的問題，到推動專案前進的幾個決定，這些細節讓一份工作的面貌更清楚。",
     image: "media/work.jpg", alt: "窗外的自然光照進工作室，灑在書桌和座椅上。", caption: "工作室一角",
+    showIntro: false, // 暫時隱藏
+    showMediaLabel: false, // 暫時隱藏
     showEssay: false, // 暫時隱藏
     essayTitle: "職稱背後的工作",
     essay: [

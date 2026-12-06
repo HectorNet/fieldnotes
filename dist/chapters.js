@@ -86,9 +86,11 @@
 
   function chapterNotebook(chapter, labels, selected) {
     const section = element("section", "chapter-notebook");
+    const showLabel = chapter.showMediaLabel !== false;
     const heading = element("h2", "eyebrow", labels.notebook);
     heading.id = "chapter-media-heading";
-    section.setAttribute("aria-labelledby", heading.id);
+    if (showLabel) section.setAttribute("aria-labelledby", heading.id);
+    else section.setAttribute("aria-label", labels.notebook);
     const toolbar = element("div", "notebook-toolbar");
     toolbar.append(heading);
     const stack = element("div", "notebook-stack");
@@ -134,7 +136,8 @@
       if (panel.childElementCount) stack.append(panel);
     }
     if (items.some(item => item.id === selected)) section.dataset.selection = selected;
-    section.append(toolbar, stack);
+    if (showLabel) section.append(toolbar);
+    section.append(stack);
     return section;
   }
 
@@ -308,7 +311,8 @@
     const header = element("header", "chapter-header");
     const title = element("h1", "chapter-title", chapter.title);
     title.tabIndex = -1;
-    header.append(title, element("p", "chapter-intro", chapter.intro));
+    header.append(title);
+    if (chapter.showIntro !== false && chapter.intro) header.append(element("p", "chapter-intro", chapter.intro));
     if (chapter.showMedia !== false) header.append(chapterNotebook(chapter, labels, selectedMedia));
     article.append(header);
 

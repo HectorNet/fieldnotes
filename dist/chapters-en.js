@@ -21,7 +21,9 @@ window.fieldnotesChapterLabels = {
 // start is an optional playback offset in seconds. showCaption: false on a
 // youtube block hides the line under the film (caption and YouTube link).
 // Set showMedia: false on a chapter to hide its "In pictures & film" section,
-// and showEssay: false to hide its essay. The content stays here either way.
+// showMediaLabel: false to hide only that section's label, showIntro: false to
+// hide the line under the title, and showEssay: false to hide its essay. The
+// content stays here either way.
 window.fieldnotesChapters = {
   en: {
     "education-research": {
@@ -41,6 +43,7 @@ window.fieldnotesChapters = {
         notes: ["A view of the ocean from above. NASA Goddard explores how satellites help scientists study the ocean."],
         source: "https://science.nasa.gov/svs/our-oceans-from-space-101/", sourceLabel: "NASA film notes",
       }],
+      showIntro: false, // hidden for now
       showMedia: false, // hidden for now
       showEssay: false, // hidden for now
       essayTitle: "From the syllabus to the paper",
@@ -110,6 +113,8 @@ window.fieldnotesChapters = {
       image: "media/work.jpg",
       alt: "Natural light falling across a studio workspace",
       caption: "A place to work",
+      showIntro: false, // hidden for now
+      showMediaLabel: false, // hidden for now
       showEssay: false, // hidden for now
       essayTitle: "The work behind a role",
       essay: [
