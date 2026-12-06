@@ -169,6 +169,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .chapter-body--wide .chapter-essay>.chapter-subheading{grid-column:1;grid-row:1/span 10}
 .chapter-body--wide .chapter-essay>.chapter-text{grid-column:2}
 .chapter-body--wide .chapter-records{margin-top:3.5rem;border-top:1px solid var(--rule);padding-top:2.5rem}
+/* No photos above the body (showMedia: false): no rule between title and content */
+.chapter-body--flush{border-top:0;padding-top:0}
 /* No essay (showEssay: false): records take the whole body */
 .chapter-body--solo{display:block}
 .chapter-body.chapter-body--solo .chapter-records{margin-top:0;border-top:0;padding-top:0}

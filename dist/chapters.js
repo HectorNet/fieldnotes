@@ -320,6 +320,8 @@
       return result;
     }
     const body = element("div", timeline || tabbed ? "chapter-body chapter-body--wide" : "chapter-body");
+    // The rule above the body separates it from the photos; without photos it goes.
+    if (chapter.showMedia === false) body.classList.add("chapter-body--flush");
     if (showEssay) {
       const essay = element("section", "chapter-essay");
       essay.append(element("h2", "chapter-subheading", chapter.essayTitle));
