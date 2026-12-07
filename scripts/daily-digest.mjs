@@ -12,6 +12,8 @@ import { writeFileSync } from "node:fs";
 
 const TZ_OFFSET_HOURS = 8; // Taiwan
 const SITE_URL = "https://hectornet.github.io/fieldnotes/";
+// Only count this site: one Cloudflare account can hold several Web Analytics sites.
+const SITE_HOST = new URL(SITE_URL).host;
 
 const env = name => {
   const value = process.env[name]?.trim();
@@ -29,18 +31,18 @@ function yesterdayRange(now = new Date()) {
 }
 
 const QUERY = `
-query Digest($account: string!, $start: Time!, $end: Time!) {
+query Digest($account: string!, $host: string!, $start: Time!, $end: Time!) {
   viewer {
     accounts(filter: { accountTag: $account }) {
-      total: rumPageloadEventsAdaptiveGroups(limit: 1, filter: { datetime_geq: $start, datetime_lt: $end }) {
+      total: rumPageloadEventsAdaptiveGroups(limit: 1, filter: { requestHost: $host, datetime_geq: $start, datetime_lt: $end }) {
         count
         sum { visits }
       }
-      countries: rumPageloadEventsAdaptiveGroups(limit: 5, orderBy: [count_DESC], filter: { datetime_geq: $start, datetime_lt: $end }) {
+      countries: rumPageloadEventsAdaptiveGroups(limit: 5, orderBy: [count_DESC], filter: { requestHost: $host, datetime_geq: $start, datetime_lt: $end }) {
         count
         dimensions { countryName }
       }
-      referrers: rumPageloadEventsAdaptiveGroups(limit: 5, orderBy: [count_DESC], filter: { datetime_geq: $start, datetime_lt: $end }) {
+      referrers: rumPageloadEventsAdaptiveGroups(limit: 5, orderBy: [count_DESC], filter: { requestHost: $host, datetime_geq: $start, datetime_lt: $end }) {
         count
         dimensions { refererHost }
       }
@@ -52,7 +54,7 @@ async function fetchStats(range) {
   const response = await fetch("https://api.cloudflare.com/client/v4/graphql", {
     method: "POST",
     headers: { Authorization: "Bearer " + env("CF_API_TOKEN"), "Content-Type": "application/json" },
-    body: JSON.stringify({ query: QUERY, variables: { account: env("CF_ACCOUNT_ID"), start: range.start, end: range.end } }),
+    body: JSON.stringify({ query: QUERY, variables: { account: env("CF_ACCOUNT_ID"), host: SITE_HOST, start: range.start, end: range.end } }),
   });
   const body = await response.json();
   if (!response.ok || body.errors?.length) {
